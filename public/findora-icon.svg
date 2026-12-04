@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="findora-icon-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E4637" />
+      <stop offset="55%" stop-color="#31372B" />
+      <stop offset="100%" stop-color="#23281F" />
+    </linearGradient>
+    <linearGradient id="findora-icon-sheen" x1="2" y1="2" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7EE" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FAF7EE" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="findora-icon-rim" x1="2" y1="2" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7EE" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FAF7EE" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#findora-icon-bg)" />
+  <path d="M 18 2 H 46 L 18 60 H 18 C 9.16 60 2 52.84 2 44 V 18 C 2 9.16 9.16 2 18 2 Z" fill="url(#findora-icon-sheen)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#findora-icon-rim)" stroke-width="1.25" />
+  <circle cx="32" cy="32" r="21.5" stroke="#FAF7EE" stroke-opacity="0.2" stroke-width="1" />
+  <path d="M 32 7.5 V 11.2 M 56.5 32 H 52.8 M 32 56.5 V 52.8 M 7.5 32 H 11.2" stroke="#FAF7EE" stroke-opacity="0.42" stroke-width="1.25" stroke-linecap="round" />
+  <circle cx="30.5" cy="30.5" r="14.5" stroke="#FAF7EE" stroke-width="2.8" />
+  <path d="M 25.5 39 V 22.5 H 36.2 M 25.5 30.5 H 33.2" stroke="#FAF7EE" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 40.9 40.9 L 49.2 49.2" stroke="#F95C4B" stroke-width="3.6" stroke-linecap="round" />
+  <circle cx="36.6" cy="30.5" r="2.3" fill="#F95C4B" />
+</svg>

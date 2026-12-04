@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // AI Studio preview environment: suppress Vite HMR WebSocket connection failure
+      (function() {
+        if (typeof window !== 'undefined') {
+          // Intercept WebSocket for Vite HMR to prevent closed without opened errors
+          if (window.WebSocket) {
+            const OrigWebSocket = window.WebSocket;
+            const MockHmrSocket = function(url, protocols) {
+              const urlStr = String(url || '');
+              const isHmr = 
+                protocols === 'vite-hmr' || 
+                (Array.isArray(protocols) && protocols.includes('vite-hmr')) ||
+                urlStr.includes('vite-hmr') ||
+                urlStr.includes('/@vite/client');
+
+              if (isHmr) {
+                const listeners = {};
+                return {
+                  readyState: 1, // OPEN
+                  send: function() {},
+                  close: function() {},
+                  addEventListener: function(type, fn) {
+                    listeners[type] = listeners[type] || [];
+                    listeners[type].push(fn);
+                    if (type === 'open') {
+                      setTimeout(function() {
+                        try { fn({ type: 'open' }); } catch (e) {}
+                      }, 0);
+                    }
+                  },
+                  removeEventListener: function(type, fn) {
+                    if (listeners[type]) {
+                      listeners[type] = listeners[type].filter(function(f) { return f !== fn; });
+                    }
+                  },
+                  dispatchEvent: function() { return true; },
+                  onopen: null,
+                  onclose: null,
+                  onerror: null,
+                  onmessage: null
+                };
+              }
+              return new OrigWebSocket(url, protocols);
+            };
+            MockHmrSocket.CONNECTING = OrigWebSocket.CONNECTING;
+            MockHmrSocket.OPEN = OrigWebSocket.OPEN;
+            MockHmrSocket.CLOSING = OrigWebSocket.CLOSING;
+            MockHmrSocket.CLOSED = OrigWebSocket.CLOSED;
+            MockHmrSocket.prototype = OrigWebSocket.prototype;
+            window.WebSocket = MockHmrSocket;
+          }
+
+          // Global error listeners for residual Vite WebSocket messages
+          window.addEventListener('error', function(e) {
+            const msg = (e && (e.message || (e.error && e.error.message))) || '';
+            const filename = (e && e.filename) || '';
+            if (
+              msg.includes('WebSocket closed without opened') ||
+              msg.includes('[vite]') ||
+              filename.includes('@vite/client')
+            ) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              return true;
+            }
+          }, true);
+
+          window.addEventListener('unhandledrejection', function(e) {
+            const reason = e && e.reason;
+            const msg = typeof reason === 'string' ? reason : ((reason && reason.message) || '');
+            if (
+              msg.includes('WebSocket closed without opened') ||
+              msg.includes('[vite]')
+            ) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          }, true);
+
+          // Suppress Vite connection console errors
+          const origConsoleError = console.error;
+          console.error = function() {
+            const args = Array.prototype.slice.call(arguments);
+            const joined = args.map(function(a) { return (a && a.message) || String(a || ''); }).join(' ');
+            if (
+              joined.includes('WebSocket closed without opened') ||
+              joined.includes('[vite] server connection lost')
+            ) {
+              return;
+            }
+            return origConsoleError.apply(console, arguments);
+          };
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Findora AI</title>
+    <meta name="description" content="Findora AI — Local product, store, and service discovery platform with real-time availability, video analysis, and verified local commerce." />
+    <meta property="og:title" content="Findora AI" />
+    <meta property="og:description" content="Findora AI — Local product, store, and service discovery platform with real-time availability, video analysis, and verified local commerce." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#31372B" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Findora" />
+    <meta name="msapplication-TileColor" content="#31372B" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;0,6..96,800;1,6..96,600&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#FAF7EE] text-[#31372B] antialiased font-sans selection:bg-[#F95C4B]/18 selection:text-[#31372B]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

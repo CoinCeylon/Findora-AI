@@ -1,0 +1,8 @@
+{
+  "name": "Findora AI",
+  "description": "Findora AI intelligence and discovery platform featuring transparent glass interface, customer discovery portal, and admin management console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
