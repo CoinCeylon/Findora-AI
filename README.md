@@ -1,10 +1,60 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Findora AI — Multimodal Product Discovery & Privacy-Preserving Local Marketplace
 
-# Findora AI — Multimodal Video Analysis & Location-Aware Estimator
+**UniHack 2026 Submission**  
+**Team:** FindBrokers · **University:** University of Vavuniya · **Project:** Findora AI
+
+[![2–4 Minute Demo Video](https://img.shields.io/badge/UniHack_2026-Demo_Video_(2%E2%80%934_Minutes)-7C3AED?style=for-the-badge)](#demo-video)
 
 Findora AI features real server-side multimodal video understanding powered by the Google Gemini API (`@google/genai`). Users can analyze physical products, ingredients, materials, tools, and required project quantities from public YouTube tutorials/recipes, direct video stream links, or uploaded video files, grounding detections with timestamp evidence and matching them against local retail partner catalogs.
+
+---
+
+## Who It Is For
+
+Findora AI is designed for everyday Sri Lankan consumers who need to find useful products and services quickly and locally:
+
+- Discover nearby groceries, food, retail products, tools, household items, and marketplace listings.
+- Find rides, vehicle rentals, accommodations, and local services.
+- Locate pharmacies and healthcare, Ayurveda, wellness, and professional service providers.
+- Report or search for Lost & Found items and reconnect them with their owners.
+- Use text, voice, image, or video search, including multimodal analysis of YouTube links, direct video links, and uploaded videos.
+
+The platform also gives local MSMEs, artisan makers, drivers, merchants, and independent service providers a location-aware storefront, catalog matching, booking or order opportunities, and a way to reach customers that are already looking nearby. Findora AI is built to support the local Sri Lankan economy rather than sending demand exclusively to large, distant platforms.
+
+## Sustainability & Business Model
+
+Findora AI uses a multi-tiered monetization model that can remain useful for both small providers and larger merchant organizations:
+
+- **Freemium merchant storefronts:** Basic listings, catalog management, and local discovery are free or low-cost, while paid tiers add richer profiles, more inventory capacity, analytics, and priority storefront tools.
+- **Promoted local discovery placements:** Clearly labelled sponsored placements allow merchants to increase visibility for relevant searches, categories, locations, or availability windows.
+- **Micro-commissions:** A small fee is applied only on successfully fulfilled orders or bookings, keeping the platform aligned with merchant success rather than placing all costs upfront.
+- **Enterprise POS and analytics:** Larger Sri Lankan merchants can subscribe to POS integrations, sales and inventory analytics, demand insights, audit reports, and multi-location administration.
+
+This model creates a recurring platform revenue stream while limiting entry costs for micro-merchants and artisans. Transparent pricing, opt-in promotion, and fulfilled-order commissions also help align marketplace growth with provider sustainability.
+
+## Cardano & Midnight Blockchain Value
+
+Findora AI uses a hybrid, testnet-only blockchain architecture. The implementation is exposed through [`server/cardanoTestnetAdapter.ts`](server/cardanoTestnetAdapter.ts), [`server/midnightTestnetAdapter.ts`](server/midnightTestnetAdapter.ts), [`server/blockchainRoutes.ts`](server/blockchainRoutes.ts), and [`src/components/BlockchainTestnetPanel.tsx`](src/components/BlockchainTestnetPanel.tsx).
+
+### Cardano Testnet
+
+The Cardano adapter supports Preprod and Preview testnets and records non-PII commitments for:
+
+- **Immutable on-chain order receipts:** A SHA-256 commitment anchors a Findora order or receipt without placing personal or payment details on-chain.
+- **Merchant verification proofs:** Merchants and product provenance records can be associated with externally submitted testnet transactions.
+- **Transparent transaction auditing:** Blockfrost or Koios verification checks transaction confirmation counts, script validity, and CIP-20 commitment metadata before marking a receipt confirmed.
+
+The UI in `BlockchainTestnetPanel.tsx` displays testnet status, setup requirements, transaction verification, and recorded receipts. It is an audit and verification prototype; Cardano mainnet and real-value settlement are blocked.
+
+### Midnight Testnet
+
+The Midnight adapter provides privacy-preserving eligibility commitments for stores and service providers:
+
+- Zero-knowledge eligibility concepts let a user or provider prove approval or entitlement without publishing the underlying personal, location, or search data.
+- Nearby inventory and booking eligibility can be checked without exposing exact GPS coordinates or complete personal search history to third-party vendors.
+- Deterministic SHA-256 commitments and nullifiers protect opaque subject identifiers, and server-side guards reject PII such as email addresses, phone numbers, and forbidden personal fields.
+
+The current implementation verifies Midnight Proof Server health and externally submitted proof transactions through a configured testnet indexer. Full in-browser/in-server ZK proof generation and Compact contract submission require the official Midnight SDK and compiled circuits; those are therefore clearly identified as setup gaps rather than claimed as live functionality.
 
 ---
 
@@ -62,7 +112,7 @@ npm install
 ```
 
 ### 2. Environment Variables
-Create a `.env` or `.env.local` file (or set via AI Studio Secrets):
+Copy [`.env.example`](.env.example) to `.env` or `.env.local` (or set the values via AI Studio Secrets), then add at least the required API keys:
 ```env
 # Required: Google Gemini API key
 GEMINI_API_KEY="your_api_key_here"
@@ -73,6 +123,17 @@ GEMINI_MODEL="gemini-3.1-flash-lite"
 # Port (defaults to 3000)
 PORT=3000
 ```
+
+The repository also supports optional Cardano and Midnight testnet feature flags and provider endpoints. Keep all provider keys and secrets server-side and never expose them as `VITE_*` variables.
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Express
+- **Database and Authentication:** Supabase
+- **Media Storage and Delivery:** ImageKit
+- **AI:** Google Gemini API
+- **Blockchain Testnets:** Cardano Preprod/Preview and Midnight Preprod/Preview adapters
 
 ### 3. Run Development Server
 ```bash
