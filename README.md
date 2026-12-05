@@ -3,7 +3,8 @@
 **UniHack 2026 Submission**  
 **Team:** FindBrokers · **University:** University of Vavuniya · **Project:** Findora AI
 
-[![2–4 Minute Demo Video](https://img.shields.io/badge/UniHack_2026-Demo_Video_(2%E2%80%934_Minutes)-7C3AED?style=for-the-badge)](#demo-video)
+## 🎥 Project Demo Video (UniHack 2026)
+👉 **Watch the 2m 14s Full Walkthrough:** [Findora AI — Multimodal Discovery & Global Marketplace Demo](https://youtube.com/shorts/kqHHVq5sJUE)
 
 Findora AI features real server-side multimodal video understanding powered by the Google Gemini API (`@google/genai`). Users can analyze physical products, ingredients, materials, tools, and required project quantities from public YouTube tutorials/recipes, direct video stream links, or uploaded video files, grounding detections with timestamp evidence and matching them against local retail partner catalogs.
 
